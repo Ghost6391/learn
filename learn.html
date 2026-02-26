@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevLearn — HTML & CSS for Young Developers</title>
+  <style>
+    /* ====== RESET ====== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #0a0f1e;
+      color: #e2e8f0;
+      line-height: 1.7;
+    }
+
+    /* ====== HEADER ====== */
+    header {
+      background: #0d1117;
+      border-bottom: 2px solid #00e5ff;
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #00e5ff;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      background: #00e5ff;
+      color: #0a0f1e;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-right: 4px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    nav button {
+      background: #1e293b;
+      color: #94a3b8;
+      border: 1px solid #334155;
+      padding: 6px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+
+    nav button:hover, nav button.active {
+      background: #00e5ff;
+      color: #0a0f1e;
+      border-color: #00e5ff;
+    }
+
+    /* ====== PAGES ====== */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ====== HOME HERO ====== */
+    .hero {
+      text-align: center;
+      padding: 60px 20px 40px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(0,229,255,0.1);
+      color: #00e5ff;
+      border: 1px solid rgba(0,229,255,0.3);
+      padding: 6px 18px;
+      border-radius: 100px;
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 16px;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 .hl { color: #00e5ff; }
+
+    .hero p {
+      color: #64748b;
+      font-size: 1rem;
+      margin-bottom: 40px;
+    }
+
+    /* ====== TOPIC CARDS ====== */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px 60px;
+    }
+
+    .card {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 14px;
+      padding: 24px 20px;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-align: left;
+    }
+
+    .card:hover {
+      border-color: #00e5ff;
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0,229,255,0.08);
+    }
+
+    .card-icon { font-size: 2rem; margin-bottom: 12px; }
+    .card h3 { color: white; font-size: 0.95rem; font-weight: 800; margin-bottom: 8px; }
+    .card p { color: #64748b; font-size: 0.8rem; line-height: 1.5; }
+    .card .go { color: #00e5ff; font-size: 0.75rem; font-weight: 700; margin-top: 12px; }
+
+    /* ====== TOPIC PAGE ====== */
+    .page-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+    }
+
+    .breadcrumb {
+      font-size: 0.75rem;
+      color: #64748b;
+      margin-bottom: 12px;
+    }
+
+    .breadcrumb button {
+      background: none;
+      border: none;
+      color: #00e5ff;
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .page-wrap h1 {
+      font-size: 2.2rem;
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin-bottom: 10px;
+    }
+
+    .page-wrap > p {
+      color: #64748b;
+      font-size: 0.95rem;
+      margin-bottom: 36px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #1f2937;
+    }
+
+    /* ====== SECTIONS ====== */
+    .section { margin-bottom: 40px; }
+
+    .section h2 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: white;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section h2::before {
+      content: '';
+      display: inline-block;
+      width: 4px;
+      height: 18px;
+      background: #00e5ff;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .section p { font-size: 0.92rem; color: #cbd5e1; margin-bottom: 12px; }
+
+    /* ====== CODE BLOCKS ====== */
+    .code-block {
+      background: #060b14;
+      border: 1px solid #1f2937;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 16px 0;
+    }
+
+    .code-top {
+      background: #0d1117;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #1f2937;
+    }
+
+    .dots { display: flex; gap: 5px; }
+    .dots span { width: 10px; height: 10px; border-radius: 50%; }
+    .dots span:nth-child(1) { background: #ef4444; }
+    .dots span:nth-child(2) { background: #f59e0b; }
+    .dots span:nth-child(3) { background: #10b981; }
+
+    .lang {
+      font-size: 0.65rem;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    pre {
+      padding: 18px;
+      overflow-x: auto;
+      font-family: 'Courier New', monospace;
+      font-size: 0.82rem;
+      line-height: 1.8;
+    }
+
+    .t { color: #f472b6; }   /* tags */
+    .a { color: #fb923c; }   /* attributes */
+    .v { color: #a3e635; }   /* values */
+    .c { color: #475569; font-style: italic; } /* comments */
+
+    /* ====== OUTPUT BOX ====== */
+    .out-label {
+      font-size: 0.65rem;
+      color: #00e5ff;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin: 16px 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .out-label::before { content: '▶'; font-size: 0.55rem; }
+
+    .output {
+      background: white;
+      color: #1a1a1a;
+      border-radius: 10px;
+      padding: 20px 24px;
+      border: 1px solid #1f2937;
+      font-family: Arial, sans-serif;
+    }
+
+    /* ====== TABLE ====== */
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin: 14px 0;
+    }
+
+    .ref-table th {
+      background: #111827;
+      color: #00e5ff;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid #1f2937;
+    }
+
+    .ref-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #1a2030;
+      vertical-align: top;
+      color: #cbd5e1;
+    }
+
+    .ref-table tr:last-child td { border-bottom: none; }
+
+    .pill {
+      display: inline-block;
+      background: rgba(244,114,182,0.15);
+      color: #f472b6;
+      border: 1px solid rgba(244,114,182,0.2);
+      font-family: monospace;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    /* ====== TIP BOX ====== */
+    .tip {
+      background: rgba(0,229,255,0.05);
+      border-left: 3px solid #00e5ff;
+      border-radius: 0 10px 10px 0;
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .tip strong { color: #00e5ff; }
+
+    /* ====== BACK BUTTON ====== */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #111827;
+      border: 1px solid #1f2937;
+      color: #cbd5e1;
+      padding: 12px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: all 0.2s;
+      margin-top: 32px;
+    }
+
+    .back-btn:hover { border-color: #00e5ff; color: #00e5ff; }
+
+    /* ====== FOOTER ====== */
+    footer {
+      background: #0d1117;
+      border-top: 1px solid #1f2937;
+      padding: 28px 20px;
+      text-align: center;
+    }
+
+    footer p { color: #475569; font-size: 0.82rem; }
+    footer strong { color: #00e5ff; }
+
+    /* ====== FORM DEMO ====== */
+    .demo-form { display: flex; flex-direction: column; gap: 12px; }
+    .demo-form label { font-size: 0.82rem; color: #555; font-weight: 700; margin-bottom: 2px; display: block; }
+    .demo-form input, .demo-form select, .demo-form textarea {
+      width: 100%; padding: 9px 12px; border: 1px solid #ccc;
+      border-radius: 6px; font-family: Arial; font-size: 0.88rem; color: #222;
+    }
+    .demo-form button {
+      background: #2563eb; color: white; border: none;
+      padding: 11px; border-radius: 6px; font-weight: 700; cursor: pointer;
+    }
+
+    /* ====== CSS SWATCHES ====== */
+    .swatches { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+    .swatch {
+      width: 75px; height: 75px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.62rem; font-weight: 700;
+      color: white; text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+      text-align: center; line-height: 1.3;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.8rem; }
+      .cards { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="logo"><span>DEV</span>LEARN</div>
+    <nav>
+      <button class="active" onclick="showPage('home', this)">🏠 Home</button>
+      <button onclick="showPage('keyboard', this)">⌨️ Keyboard</button>
+      <button onclick="showPage('tables', this)">📊 Tables</button>
+      <button onclick="showPage('forms', this)">📝 Forms</button>
+      <button onclick="showPage('lists', this)">📋 Lists</button>
+      <button onclick="showPage('media', this)">🎬 Media</button>
+      <button onclick="showPage('grouping', this)">📦 Grouping</button>
+      <button onclick="showPage('text', this)">✏️ Text</button>
+      <button onclick="showPage('css', this)">🎨 CSS</button>
+    </nav>
+  </header>
+
+  <!-- ============================= -->
+  <!--          HOME PAGE            -->
+  <!-- ============================= -->
+  <div id="home" class="page active">
+    <div class="hero">
+      <div class="badge">Level 3 SWD — HTML &amp; CSS Fundamentals</div>
+      <h1>Learn <span class="hl">Web Dev</span><br>From Scratch</h1>
+      <p>Pick a topic below, read the explanation, and see real working examples.</p>
+    </div>
+    <div class="cards">
+      <div class="card" onclick="showPage('keyboard', null)">
+        <div class="card-icon">⌨️</div>
+        <h3>Computer Keyboard</h3>
+        <p>Learn key types, shortcuts and special characters used in coding.</p>
+        <div class="go">Explore →</div>
+      </div>
+      <div class="card" onclick="showPage('tables', null)">
+        <div class="card-icon">📊</div>
+        <h3>Table Tags</h3>
+        <p>Structure data with HTML tables using tr, th, td and more.</p>
+        <div class="go">Explore →</div>
+      </div>
+      <div class="card" onclick="showPage('forms', null)">
+        <div class="card-icon">📝</div>
+        <h3>Form Tags</h3>
+        <p>Create interactive forms with inputs, dropdowns and buttons.</p>
+        <div class="go">Explore →</div>
+      </div>
+      <div class="card" onclick="showPage('lists', null)">
+        <div class="card-icon">📋</div>
+        <h3>List Tags</h3>
+        <p>Organize content with ordered, unordered, and definition lists.</p>
+        <div class="go">Explore →</div>
+      </div>
+      <div class="card" onclick="showPage('media', null)">
+        <div class="card-icon">🎬</div>
+        <h3>Media Tags</h3>
+        <p>Embed images, videos, audio and iframes into your web pages.</p>
+        <div class="go">Explore →</div>
+      </div>
+      <div class="card" onclick="showPage('grouping', null)">
+        <div class="card-icon">📦</div>
+        <h3>Grouping Tags</h3>
+        <p>Structure pages with div, section, article, header and footer.</p>
+        <div class="go">Explore →</div>
+      </div>
+      <div class="card" onclick="showPage('text', null)">
+        <div class="card-icon">✏️</div>
+        <h3>Text Formatting</h3>
+        <p>Make text bold, italic, highlighted, underlined and more.</p>
+        <div class="go">Explore →</div>
+      </div>
+      <div class="card" onclick="showPage('css', null)">
+        <div class="card-icon">🎨</div>
+        <h3>Introduction to CSS</h3>
+        <p>Add colors, fonts, spacing and style to HTML pages with CSS.</p>
+        <div class="go">Explore →</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================= -->
+  <!--        KEYBOARD PAGE          -->
+  <!-- ============================= -->
+  <div id="keyboard" class="page">
+    <div class="page-wrap">
+      <div class="breadcrumb"><button onclick="showPage('home',null)">Home</button> › Computer Keyboard</div>
+      <h1>⌨️ Computer Keyboard</h1>
+      <p>Understanding your keyboard is the first step to coding. Learn the important keys every developer uses daily.</p>
+
+      <div class="section">
+        <h2>Types of Keys</h2>
+        <table class="ref-table">
+          <thead><tr><th>Key Type</th><th>Examples</th><th>What It Does</th></tr></thead>
+          <tbody>
+            <tr><td>Alphanumeric</td><td><span class="pill">A–Z</span> <span class="pill">0–9</span></td><td>Type letters, numbers, symbols</td></tr>
+            <tr><td>Function Keys</td><td><span class="pill">F1</span> <span class="pill">F5</span> <span class="pill">F12</span></td><td>Special actions (refresh, dev tools)</td></tr>
+            <tr><td>Modifier Keys</td><td><span class="pill">Ctrl</span> <span class="pill">Shift</span> <span class="pill">Alt</span></td><td>Used with other keys for shortcuts</td></tr>
+            <tr><td>Navigation</td><td><span class="pill">↑↓←→</span> <span class="pill">Home</span> <span class="pill">End</span></td><td>Move cursor or scroll</td></tr>
+            <tr><td>Special Keys</td><td><span class="pill">Enter</span> <span class="pill">Tab</span> <span class="pill">Esc</span></td><td>Specific actions in programs</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section">
+        <h2>Developer Shortcuts</h2>
+        <table class="ref-table">
+          <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td><span class="pill">Ctrl + C</span></td><td>Copy</td></tr>
+            <tr><td><span class="pill">Ctrl + V</span></td><td>Paste</td></tr>
+            <tr><td><span class="pill">Ctrl + Z</span></td><td>Undo</td></tr>
+            <tr><td><span class="pill">Ctrl + S</span></td><td>Save file</td></tr>
+            <tr><td><span class="pill">F12</span></td><td>Open Browser Dev Tools</td></tr>
+            <tr><td><span class="pill">F5</span></td><td>Refresh browser</td></tr>
+            <tr><td><span class="pill">Tab</span></td><td>Indent code</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section">
+        <h2>Special Characters in HTML</h2>
+        <div class="code-block">
+          <div class="code-top"><div class="dots"><span></span><span></span><span></span></div><span class="lang">HTML Characters</span></div>
+          <pre><code><span class="t">&lt;</span>  opens an HTML tag
+<span class="t">&gt;</span>  closes an HTML tag
+<span class="v">"</span>  wraps attribute values
+<span class="a">/</span>  used in closing tags  &lt;/p&gt;
+<span class="a">=</span>  assigns attribute values</code></pre>
+        </div>
+      </div>
+
+      <div class="tip"><strong>💡 Pro Tip:</strong> Practice typing &lt; &gt; / = " without looking. The faster you type these, the faster you code!</div>
+      <button class="back-btn" onclick="showPage('home',null)">← Back to Home</button>
+    </div>
+  </div>
+
+  <!-- ============================= -->
+  <!--         TABLES PAGE           -->
+  <!-- ============================= -->
+  <div id="tables" class="page">
+    <div class="page-wrap">
+      <div class="breadcrumb"><button onclick="showPage('home',null)">Home</button> › Table Tags</div>
+      <h1>📊 Table Tags</h1>
+      <p>HTML tables display data in rows and columns — perfect for schedules, scores, and structured information.</p>
+
+      <div class="section">
+        <h2>Table Tags Reference</h2>
+        <table class="ref-table">
+          <thead><tr><th>Tag</th><th>Name</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><span class="pill">&lt;table&gt;</span></td><td>Table</td><td>Wraps the entire table</td></tr>
+            <tr><td><span class="pill">&lt;tr&gt;</span></td><td>Table Row</td><td>Defines a row</td></tr>
+            <tr><td><span class="pill">&lt;th&gt;</span></td><td>Table Header</td><td>Bold header cell</td></tr>
+            <tr><td><span class="pill">&lt;td&gt;</span></td><td>Table Data</td><td>Regular data cell</td></tr>
+            <tr><td><span class="pill">&lt;thead&gt;</span></td><td>Table Head</td><td>Groups header rows</td></tr>
+            <tr><td><span class="pill">&lt;tbody&gt;</span></td><td>Table Body</td><td>Groups body rows</td></tr>
+            <tr><td><span class="pill">colspan</span></td><td>Column Span</td><td>Merges cells across columns</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section">
+        <h2>Basic Table Example</h2>
+        <div class="code-block">
+          <div class="code-top"><div class="dots"><span></span><span></span><span></span></div><span class="lang">HTML</span></div>
+          <pre><code><span class="t">&lt;table</span> <span class="a">border</span>=<span class="v">"1"</span><span class="t">&gt;</span>
+  <span class="t">&lt;thead&gt;</span>
+    <span class="t">&lt;tr&gt;</span>
+      <span class="t">&lt;th&gt;</span>Name<span class="t">&lt;/th&gt;</span>
+      <span class="t">&lt;th&gt;</span>Subject<span class="t">&lt;/th&gt;</span>
+      <span class="t">&lt;th&gt;</span>Score<span class="t">&lt;/th&gt;</span>
+    <span class="t">&lt;/tr&gt;</span>
+  <span class="t">&lt;/thead&gt;</span>
+  <span class="t">&lt;tbody&gt;</span>
+    <span class="t">&lt;tr&gt;</span>
+      <span class="t">&lt;td&gt;</span>Alice<span class="t">&lt;/td&gt;</span>
+      <span class="t">&lt;td&gt;</span>HTML<span class="t">&lt;/td&gt;</span>
+      <span class="t">&lt;td&gt;</span>95<span class="t">&lt;/td&gt;</span>
+    <span class="t">&lt;/tr&gt;</span>
+  <span class="t">&lt;/tbody&gt;</span>
+<span class="t">&lt;/table&gt;</span></code></pre>
+        </div>
+        <div class="out-label">Live Output</div>
+        <div class="output">
+          <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;width:100%;">
+            <thead style="background:#2563eb;color:white;">
+              <tr><th style="padding:10px;">Name</th><th style="padding:10px;">Subject</th><th style="padding:10px;">Score</th></tr>
+            </thead>
+            <tbody>
+              <tr style="background:#f9fafb;"><td style="padding:10px;">Alice</td><td>HTML</td><td>95</td></tr>
+              <tr><td style="padding:10px;">Bob</td><td>CSS</td><td>88</td></tr>
+              <tr style="background:#f9fafb;"><td style="padding:10px;">Carol</td><td>JavaScript</td><td>92</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tip"><strong>💡 Remember:</strong> Use <code>&lt;th&gt;</code> for header cells (bold + centered) and <code>&lt;td&gt;</code> for data cells.</div>
+      <button class="back-btn" onclick="showPage('home',null)">← Back to Home</button>
+    </div>
+  </div>
+
+  <!-- ============================= -->
+  <!--          FORMS PAGE           -->
+  <!-- ============================= -->
+  <div id="forms" class="page">
+    <div class="page-wrap">
+      <div class="breadcrumb"><button onclick="showPage('home',null)">Home</button> › Form Tags</div>
+      <h1>📝 Form Tags</h1>
+      <p>HTML forms let users input data — like signing up, logging in, or sending a message.</p>
+
+      <div class="section">
+        <h2>Form Tags Reference</h2>
+        <table class="ref-table">
+          <thead><tr><th>Tag / Attribute</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><span class="pill">&lt;form&gt;</span></td><td>Wraps the entire form</td></tr>
+            <tr><td><span class="pill">&lt;input&gt;</span></td><td>Text, checkbox, radio, password etc.</td></tr>
+            <tr><td><span class="pill">&lt;label&gt;</span></td><td>Describes an input field</td></tr>
+            <tr><td><span class="pill">&lt;textarea&gt;</span></td><td>Multi-line text input</td></tr>
+            <tr><td><span class="pill">&lt;select&gt;</span></td><td>Drop-down menu</td></tr>
+            <tr><td><span class="pill">&lt;option&gt;</span></td><td>Each item inside select</td></tr>
+            <tr><td><span class="pill">&lt;button&gt;</span></td><td>Clickable button</td></tr>
+            <tr><td><span class="pill">type="text"</span></td><td>Single-line text input</td></tr>
+            <tr><td><span class="pill">type="email"</span></td><td>Email input</td></tr>
+            <tr><td><span class="pill">type="password"</span></td><td>Hidden password input</td></tr>
+            <tr><td><span class="pill">type="checkbox"</span></td><td>Tick-box</td></tr>
+            <tr><td><span class="pill">type="submit"</span></td><td>Submit the form</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section">
+        <h2>Registration Form Example</h2>
+        <div class="code-block">
+          <div class="code-top"><div class="dots"><span></span><span></span><span></span></div><span class="lang">HTML</span></div>
+          <pre><code><span class="t">&lt;form&gt;</span>
+  <span class="t">&lt;label&gt;</span>Full Name:<span class="t">&lt;/label&gt;</span>
+  <span class="t">&lt;input</span> <span class="a">type</span>=<span class="v">"text"</span> <span class="a">placeholder</span>=<span class="v">"Enter name"</span><span class="t">&gt;</span>
+
+  <span class="t">&lt;label&gt;</span>Email:<span class="t">&lt;/label&gt;</span>
+  <span class="t">&lt;input</span> <span class="a">type</span>=<span class="v">"email"</span><span class="t">&gt;</span>
+
+  <span class="t">&lt;label&gt;</span>Country:<span class="t">&lt;/label&gt;</span>
+  <span class="t">&lt;select&gt;</span>
+    <span class="t">&lt;option&gt;</span>Rwanda<span class="t">&lt;/option&gt;</span>
+    <span class="t">&lt;option&gt;</span>Uganda<span class="t">&lt;/option&gt;</span>
+  <span class="t">&lt;/select&gt;</span>
+
+  <span class="t">&lt;button</span> <span class="a">type</span>=<span class="v">"submit"</span><span class="t">&gt;</span>Register<span class="t">&lt;/button&gt;</span>
+<span class="t">&lt;/form&gt;</span></code></pre>
+        </div>
+        <div class="out-label">Live Output</div>
+        <div class="output">
+          <form class="demo-form" onsubmit="return false;">
+            <div><label>Full Name:</label><input type="text" placeholder="Enter your name"></div>
+            <div><label>Email:</label><input type="email" placeholder="you@email.com"></div>
+            <div><label>Password:</label><input type="password" placeholder="••••••••"></div>
+            <div><label>Country:</label>
+              <select><option>Rwanda</option><option>Uganda</option><option>Kenya</option></select>
+            </div>
+            <div><label>Message:</label><textarea rows="3" placeholder="Write here..."></textarea></div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <input type="checkbox" style="width:auto;"><label style="margin:0;font-size:0.85rem;">I agree to terms</label>
+            </div>
+            <button type="submit">Register</button>
+          </form>
+        </div>
+      </div>
+
+      <button class="back-btn" onclick="showPage('home',null)">← Back to Home</button>
+    </div>
+  </div>
+
+  <!-- ============================= -->
+  <!--          LISTS PAGE           -->
+  <!-- ============================= -->
+  <div id="lists" class="page">
+    <div class="page-wrap">
+      <div class="breadcrumb"><button onclick="showPage('home',null)">Home</button> › List Tags</div>
+      <h1>📋 List Tags</h1>
+      <p>HTML lists help you organize content into bullet points, numbered steps, or definitions.</p>
+
+      <div class="section">
+        <h2>Unordered List &lt;ul&gt;</h2>
+        <div class="code-block">
+          <div class="code-top"><div class="dots"><span></span><span></span><span></span></div><span class="lang">HTML</span></div>
+          <pre><code><span class="t">&lt;ul&gt;</span>
+  <span class="t">&lt;li&gt;</span>HTML<span class="t">&lt;/li&gt;</span>
+  <span class="t">&lt;li&gt;</span>CSS<span class="t">&lt;/li&gt;</span>
+  <span class="t">&lt;li&gt;</span>JavaScript<span class="t">&lt;/li&gt;</span>
+<span class="t">&lt;/ul&gt;</span></code></pre>
+        </div>
+        <div class="out-label">Live Output</div>
+        <div class="output">
+          <ul style="padding-left:24px;line-height:2.2;">
+            <li>HTML</li><li>CSS</li><li>JavaScript</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Ordered List &lt;ol&gt;</h2>
+        <div class="code-block">
+          <div class="code-top"><div class="dots"><span></span><span></span><span></span></div><span class="lang">HTML</span></div>
+          <pre><code><span class="t">&lt;ol&gt;</span>
+  <span class="t">&lt;li&gt;</span>Open VS Code<span class="t">&lt;/li&gt;</span>
+  <span class="t">&lt;li&gt;</span>Create index.html<span class="t">&lt;/li&gt;</span>
+  <span class="t">&lt;li&gt;</span>Write your HTML<span class="t">&lt;/li&gt;</span>
+  <span class="t">&lt;li&gt;</span>Open in browser<span class="t">&lt;/li&gt;</span>
+<span class="t">&lt;/ol&gt;</span></code></pre>
+        </div>
+        <div class="out-label">Live Output</div>
+        <div class="output">
+          <ol style="padding-left:24px;line-height:2.2;">
+            <li>Open VS Code</li><li>Create index.html</li><li>Write your HTML</li><li>Open in browser</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Definition List &lt;dl&gt;</h2>
+        <div class="code-block">
+          <div class="code-top"><div class="dots"><span></span><span></span><span></span></div><span class="lang">HTML</span></div>
+          <pre><code><span class="t">&lt;dl&gt;</span>
+  <span class="t">&lt;dt&gt;</span>HTML<span class="t">&lt;/dt&gt;</span>
+  <span class="t">&lt;dd&gt;</span>HyperText Markup Language<span class="t">&lt;/dd&gt;</span>
+  <span class="t">&lt;dt&gt;</span>CSS<span class="t">&lt;/dt&gt;</span>
+  <span class="t">&lt;dd&gt;</span>Cascading Style Sheets<span class="t">&lt;/dd&gt;</span>
+<span class="t">&lt;/dl&gt;</span></code></pre>
+        </div>
+        <div class="out-label">Live Output</div>
+        <div class="output">
+          <dl style="line-height:1.9;">
+            <dt style="font-weight:bold;color:#2563eb;">HTML</dt>
+            <dd style="margin-left:20px;color:#444;">HyperText Markup Language — standard language for web pages.</dd>
+            <dt style="font-weight:bold;color:#2563eb;margin-top:8px;">CSS</dt>
+            <dd style="margin-left:20px;color:#444;">Cascading Style Sheets — used to style web pages.</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="tip"><strong>💡 Tip:</strong> Use &lt;ul&gt; when order doesn't matter, &lt;ol&gt; when order matters (like steps), and &lt;dl&gt; for glossaries.</div>
+      <button class="back-btn" onclick="showPage('home',null)">← Back to Home</button>
+    </div>
+  </div>
+
+  <!-- ============================= -->
+  <!--          MEDIA PAGE           -->
+  <!-- ============================= -->
+  <div id="media" class="page">
+    <div class="page-wrap">
+      <div class="breadcrumb"><button onclick="showPage('home',null)">Home</button> › Media Tags</div>
+      <h1>🎬 Media Tags</h1>
+      <p>HTML media tags let you embed images, videos, audio, and other content directly into your web pages.</p>
+
+      <div class="section">
+        <h2>Media Tags Reference</h2>
+        <table class="ref-table">
+          <thead><tr><th>Tag</th><th>Purpose</th><th>Key Attributes</th></tr></thead>
+          <tbody>
+            <tr><td><span class="pill">&lt;img&gt;</span></td><td>Display image</td><td>src, alt, width, height</td></tr>
+            <tr><td><span class="pill">&lt;video&gt;</span></td><td>Embed video</td><td>src, controls, width</td></tr>
+            <tr><td><span class="pill">&lt;audio&gt;</span></td><td>Embed audio</td><td>src, controls, loop</td></tr>
+            <tr><td><span class="pill">&lt;source&gt;</span></td><td>Define media file</td><td>src, type</td></tr>
+            <tr><td><span class="pill">&lt;iframe&gt;</span></td><td>Embed another page</td><td>src, width, height</td></tr>
+            <tr><td><span class="pill">&lt;figure&gt;</span></td><td>Wraps media + caption</td><td>—</td></tr>
+            <tr><td><span class="pill">&lt;figcaption&gt;</span></td><td>Caption for figure</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section">
+        <h2>Image Tag</h2>
+        <div class="code-block">
+          <div class="code-top"><div class="dots"><span></span><span></span><span></span></div><span class="lang">HTML</span></div>
+          <pre><code><span class="t">&lt;figure&gt;</span>
+  <span class="t">&lt;img</span> <span class="a">src</span>=<span class="v">"kigali.jpg"</span> <span class="a">alt</span>=<span class="v">"Kigali City"</span> <span class="a">width</span>=<span class="v">"500"</span><span class="t">&gt;</span>
+  <span class="t">&lt;figcaption&gt;</span>Beautiful Kigali City<span class="t">&lt;/figcaption&gt;</span>
+<span class="t">&lt;/figure&gt;</span></code></pre>
+        </div>
+        <div class="out-label">Live Output</div>
+        <div class="output">
+          <figure style="text-align:center;">
+            <img src="https://images.unsplash.com/photo-1564568088167-5c9b2e4fae98?w=600&q=80" alt="Kigali" style="width:100%;border-radius:8px;max-height:250px;object-fit:cover;">
+            <figcaption style="color:#555;font-style:italic;margin-top:8px;">Beautiful Kigali City</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Video &amp; Audio Tags</h2>
+        <div class="code-block">
+          <div class="code-top"><div class="dots"><span></span><span></span><span></span></div><span class="lang">HTML</span></div>
+          <pre><code><span class="c">&lt;!-- Video --&gt;</span>
+<span class="t">&lt;video</span> <span class="a">width</span>=<span class="v">"400"</span> <span class="a">controls</span><span class="t">&gt;</span>
+  <span class="t">&lt;source</span> <span class="a">src</span>=<span class="v">"video.mp4"</span> <span class="a">type</span>=<span class="v">"video/mp4"</span><span class="t">&gt;</span>
+<span class="t">&lt;/video&gt;</span>
+
+<span class="c">&lt;!-- Audio --&gt;</span>
+<span class="t">&lt;audio</span> <span class="a">controls</span><span class="t">&gt;</span>
+  <span class="t">&lt;source</span> <span class="a">src</span>=<span class="v">"music.mp3"</span> <span class="a">type</span>=<span class="v">"audio/mpeg"</span><span class="t">&gt;</span>
+<span class="t">&lt;/audio&gt;</span></code></pre>
+        </div>
+        <div class="tip"><strong>💡 Note:</strong> The <code>controls</code> attribute adds play, pause, and volume buttons. Always include it!</div>
+      </div>
+
+      <div class="section">
+        <h2>Iframe — Embed YouTube</h2>
+        <div class="code-block">
+          <div class="code-top"><div class="dots"><span></span><span></span><span></span></div><span class="lang">HTML</span></div>
+          <pre><code><span class="t">&lt;iframe</span>
+  <span class="a">src</span>=<span class="v">"https://www.youtube.com/embed/VIDEO_ID"</span>
+  <span class="a">width</span>=<span class="v">"560"</span> <span class="a">height</span>=<span class="v">"315"</span>
+  <span class="a">allowfullscreen</span><span class="t">&gt;</span>
+<span class="t">&lt;/iframe&gt;</span></code></pre>
+        </div>
+        <div class="out-label">Live Output</div>
+        <div class="output" style="padding:10px;">
+          <iframe width="100%" height="260" src="https://www.youtube.com/embed/qz0aGYrrlhU" title="HTML Tutorial" frameborder="0" allowfullscreen style="border-radius:8px;display:block;"></iframe>
+        </div>
+      </div>
+
+      <button class="back-btn" onclick="showPage('home',null)">← Back to Home</button>
+    </div>
+  </div>
+
+  <!-- ============================= -->
+  <!--        GROUPING PAGE          -->
+  <!-- ============================= -->
+  <div id="grouping" class="page">
+    <div class="page-wrap">
+      <div class="breadcrumb"><button onclick="showPage('home',null)">Home</button> › Grouping Tags</div>
+      <h1>📦 Grouping Tags</h1>
+      <p>Grouping tags organize your HTML into sections. They are containers that hold and arrange other elements.</p>
+
+      <div class="section">
+        <h2>Grouping Tags Reference</h2>
+        <table class="ref-table">
+          <thead><tr><th>Tag</th><th>Type</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><span class="pill">&lt;div&gt;</span></td><td>Block</td><td>Generic container — most used</td></tr>
+            <tr><td><span class="pill">&lt;span&gt;</span></td><td>Inline</td><td>Groups inline content inside text</td></tr>
+            <tr><td><span class="pill">&lt;header&gt;</span></td><td>Semantic</td><td>Top section of page</td></tr>
+            <tr><td><span class="pill">&lt;nav&gt;</span></td><td>Semantic</td><td>Navigation links</td></tr>
+            <tr><td><span class="pill">&lt;main&gt;</span></td><td>Semantic</td><td>Main content area</td></tr>
+            <tr><td><span class="pill">&lt;section&gt;</span></td><td>Semantic</td><td>Thematic grouping</td></tr>
+            <tr><td><span class="pill">&lt;article&gt;</span></td><td>Semantic</td><td>Independent content</td></tr>
+            <tr><td><span class="pill">&lt;aside&gt;</span></td><td>Semantic</td><td>Sidebar content</td></tr>
+            <tr><td><span class="pill">&lt;footer&gt;</span></td><td>Semantic</td><td>Bottom section</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section">
+        <h2>Full Page Structure</h2>
+        <div class="code-block">
+          <div class="code-top"><div class="dots"><span></span><span></span><span></span></div><span class="lang">HTML</span></div>
+          <pre><code><span class="t">&lt;body&gt;</span>
+  <span class="t">&lt;header&gt;</span>
+    <span class="t">&lt;h1&gt;</span>My Website<span class="t">&lt;/h1&gt;</span>
+    <span class="t">&lt;nav&gt;</span>
+      <span class="t">&lt;a</span> <span class="a">href</span>=<span class="v">"index.html"</span><span class="t">&gt;</span>Home<span class="t">&lt;/a&gt;</span>
+    <span class="t">&lt;/nav&gt;</span>
+  <span class="t">&lt;/header&gt;</span>
+
+  <span class="t">&lt;main&gt;</span>
+    <span class="t">&lt;section&gt;</span>
+      <span class="t">&lt;h2&gt;</span>Learn HTML<span class="t">&lt;/h2&gt;</span>
+      <span class="t">&lt;p&gt;</span>Start with basics.<span class="t">&lt;/p&gt;</span>
+    <span class="t">&lt;/section&gt;</span>
+  <span class="t">&lt;/main&gt;</span>
+
+  <span class="t">&lt;footer&gt;</span>
+    <span class="t">&lt;p&gt;</span>&copy; 2025 DevLearn<span class="t">&lt;/p&gt;</span>
+  <span class="t">&lt;/footer&gt;</span>
+<span class="t">&lt;/body&gt;</span></code></pre>
+        </div>
+        <div class="out-label">Visual Structure</div>
+        <div class="output" style="padding:0;overflow:hidden;">
+          <div style="background:#2563eb;color:white;padding:12px 16px;font-family:sans-serif;font-weight:bold;">HEADER — h1 + nav</div>
+          <div style="padding:16px;background:#f9fafb;">
+            <div style="background:#dbeafe;border:2px dashed #2563eb;padding:12px;border-radius:6px;font-family:sans-serif;">
+              <strong>MAIN → SECTION</strong><br>
+              <span style="font-size:0.85rem;color:#555;">h2: Learn HTML | p: Start with basics.</span>
+            </div>
+          </div>
+          <div style="background:#e5e7eb;padding:10px 16px;text-align:center;font-family:sans-serif;font-size:0.85rem;color:#555;font-weight:bold;">FOOTER — © 2025 DevLearn</div>
+        </div>
+      </div>
+
+      <div class="tip"><strong>💡 Tip:</strong> Use semantic tags like &lt;header&gt;, &lt;main&gt;, &lt;footer&gt; instead of only &lt;div&gt; — they make your code cleaner and easier to understand.</div>
+      <button class="back-btn" onclick="showPage('home',null)">← Back to Home</button>
+    </div>
+  </div>
+
+  <!-- ============================= -->
+  <!--      TEXT FORMATTING PAGE     -->
+  <!-- ============================= -->
+  <div id="text" class="page">
+    <div class="page-wrap">
+      <div class="breadcrumb"><button onclick="showPage('home',null)">Home</button> › Text Formatting</div>
+      <h1>✏️ Text Formatting Tags</h1>
+      <p>HTML provides many tags to control how text looks — bold, italic, underlined, highlighted, and more.</p>
+
+      <div class="section">
+        <h2>Heading Tags h1 to h6</h2>
+        <div class="out-label">Output</div>
+        <div class="output">
+          <h1 style="margin:2px 0;">Heading 1 — Biggest</h1>
+          <h2 style="margin:2px 0;">Heading 2</h2>
+          <h3 style="margin:2px 0;">Heading 3</h3>
+          <h4 style="margin:2px 0;">Heading 4</h4>
+          <h5 style="margin:2px 0;">Heading 5</h5>
+          <h6 style="margin:2px 0;">Heading 6 — Smallest</h6>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Inline Formatting Tags</h2>
+        <table class="ref-table">
+          <thead><tr><th>Tag</th><th>Effect</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><span class="pill">&lt;b&gt;</span></td><td>Bold</td><td><b>Bold text</b></td></tr>
+            <tr><td><span class="pill">&lt;strong&gt;</span></td><td>Important bold</td><td><strong>Important</strong></td></tr>
+            <tr><td><span class="pill">&lt;i&gt;</span></td><td>Italic</td><td><i>Italic text</i></td></tr>
+            <tr><td><span class="pill">&lt;em&gt;</span></td><td>Emphasized italic</td><td><em>Emphasized</em></td></tr>
+            <tr><td><span class="pill">&lt;u&gt;</span></td><td>Underline</td><td><u>Underlined</u></td></tr>
+            <tr><td><span class="pill">&lt;mark&gt;</span></td><td>Highlight</td><td><mark>Highlighted</mark></td></tr>
+            <tr><td><span class="pill">&lt;s&gt;</span></td><td>Strikethrough</td><td><s>Strikethrough</s></td></tr>
+            <tr><td><span class="pill">&lt;small&gt;</span></td><td>Smaller text</td><td><small>Small text</small></td></tr>
+            <tr><td><span class="pill">&lt;sup&gt;</span></td><td>Superscript</td><td>x<sup>2</sup></td></tr>
+            <tr><td><span class="pill">&lt;sub&gt;</span></td><td>Subscript</td><td>H<sub>2</sub>O</td></tr>
+            <tr><td><span class="pill">&lt;code&gt;</span></td><td>Inline code</td><td><code>&lt;div&gt;</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section">
+        <h2>Full Example</h2>
+        <div class="code-block">
+          <div class="code-top"><div class="dots"><span></span><span></span><span></span></div><span class="lang">HTML</span></div>
+          <pre><code><span class="t">&lt;p&gt;</span>
+  This is <span class="t">&lt;b&gt;</span>bold<span class="t">&lt;/b&gt;</span>, this is <span class="t">&lt;i&gt;</span>italic<span class="t">&lt;/i&gt;</span>,
+  this is <span class="t">&lt;mark&gt;</span>highlighted<span class="t">&lt;/mark&gt;</span>.
+<span class="t">&lt;/p&gt;</span>
+<span class="t">&lt;p&gt;</span>Water: H<span class="t">&lt;sub&gt;</span>2<span class="t">&lt;/sub&gt;</span>O &nbsp;|&nbsp; Area: r<span class="t">&lt;sup&gt;</span>2<span class="t">&lt;/sup&gt;</span><span class="t">&lt;/p&gt;</span>
+<span class="t">&lt;hr&gt;</span>
+<span class="t">&lt;p&gt;&lt;small&gt;</span>Copyright 2025<span class="t">&lt;/small&gt;&lt;/p&gt;</span></code></pre>
+        </div>
+        <div class="out-label">Live Output</div>
+        <div class="output" style="font-family:sans-serif;line-height:2;">
+          <p>This is <b>bold</b>, this is <i>italic</i>, this is <mark>highlighted</mark>, this is <u>underlined</u>, this is <s>strikethrough</s>.</p>
+          <p>Water: H<sub>2</sub>O &nbsp;|&nbsp; Area: πr<sup>2</sup></p>
+          <hr style="margin:10px 0;">
+          <p><small>Copyright 2025 DevLearn</small></p>
+        </div>
+      </div>
+
+      <button class="back-btn" onclick="showPage('home',null)">← Back to Home</button>
+    </div>
+  </div>
+
+  <!-- ============================= -->
+  <!--          CSS PAGE             -->
+  <!-- ============================= -->
+  <div id="css" class="page">
+    <div class="page-wrap">
+      <div class="breadcrumb"><button onclick="showPage('home',null)">Home</button> › Introduction to CSS</div>
+      <h1>🎨 Introduction to CSS</h1>
+      <p>CSS (Cascading Style Sheets) adds colors, fonts, spacing, and layout to your HTML pages. Without it, every website would look plain and boring!</p>
+
+      <div class="section">
+        <h2>3 Ways to Add CSS</h2>
+        <table class="ref-table">
+          <thead><tr><th>Method</th><th>Where</th><th>Best For</th></tr></thead>
+          <tbody>
+            <tr><td>Inline CSS</td><td>Inside tag with style=""</td><td>Quick single-element styling</td></tr>
+            <tr><td>Internal CSS</td><td>&lt;style&gt; inside &lt;head&gt;</td><td>Single-page websites</td></tr>
+            <tr><td><strong>External CSS ✅</strong></td><td>Separate style.css file</td><td>Best practice — multi-page sites</td></tr>
+          </tbody>
+        </table>
+        <div class="code-block">
+          <div class="code-top"><div class="dots"><span></span><span></span><span></span></div><span class="lang">Link CSS in HTML Head</span></div>
+          <pre><code><span class="t">&lt;head&gt;</span>
+  <span class="t">&lt;link</span> <span class="a">rel</span>=<span class="v">"stylesheet"</span> <span class="a">href</span>=<span class="v">"style.css"</span><span class="t">&gt;</span>
+<span class="t">&lt;/head&gt;</span></code></pre>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>CSS Syntax</h2>
+        <div class="code-block">
+          <div class="code-top"><div class="dots"><span></span><span></span><span></span></div><span class="lang">style.css</span></div>
+          <pre><code><span class="c">/* selector { property: value; } */</span>
+
+<span class="t">h1</span> {
+  <span class="a">color</span>: <span class="v">blue</span>;
+  <span class="a">font-size</span>: <span class="v">32px</span>;
+  <span class="a">text-align</span>: <span class="v">center</span>;
+}
+
+<span class="t">p</span> {
+  <span class="a">color</span>: <span class="v">#333</span>;
+  <span class="a">font-family</span>: <span class="v">Arial</span>;
+  <span class="a">line-height</span>: <span class="v">1.6</span>;
+}
+
+<span class="t">.card</span> {
+  <span class="a">background</span>: <span class="v">white</span>;
+  <span class="a">padding</span>: <span class="v">20px</span>;
+  <span class="a">border-radius</span>: <span class="v">8px</span>;
+  <span class="a">border</span>: <span class="v">1px solid #ccc</span>;
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>CSS Selectors</h2>
+        <table class="ref-table">
+          <thead><tr><th>Selector</th><th>Targets</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>Element</td><td>All of that tag</td><td><code>p { }</code></td></tr>
+            <tr><td>Class .</td><td>Elements with that class</td><td><code>.card { }</code></td></tr>
+            <tr><td>ID #</td><td>One specific element</td><td><code>#header { }</code></td></tr>
+            <tr><td>Universal *</td><td>Every element</td><td><code>* { margin: 0; }</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section">
+        <h2>CSS Colors</h2>
+        <div class="swatches">
+          <div class="swatch" style="background:#ef4444;">red<br>#ef4444</div>
+          <div class="swatch" style="background:#2563eb;">blue<br>#2563eb</div>
+          <div class="swatch" style="background:#10b981;">green<br>#10b981</div>
+          <div class="swatch" style="background:#f59e0b;color:#000;">yellow<br>#f59e0b</div>
+          <div class="swatch" style="background:#8b5cf6;">purple<br>#8b5cf6</div>
+          <div class="swatch" style="background:#ec4899;">pink<br>#ec4899</div>
+        </div>
+        <div class="code-block">
+          <div class="code-top"><div class="dots"><span></span><span></span><span></span></div><span class="lang">Color Formats</span></div>
+          <pre><code><span class="a">color</span>: <span class="v">red</span>;                 <span class="c">/* Named color */</span>
+<span class="a">color</span>: <span class="v">#ff0000</span>;            <span class="c">/* Hex code */</span>
+<span class="a">color</span>: <span class="v">rgb(255, 0, 0)</span>;     <span class="c">/* RGB */</span>
+<span class="a">color</span>: <span class="v">rgba(255,0,0,0.5)</span>;  <span class="c">/* RGB + transparency */</span></code></pre>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Without CSS vs With CSS</h2>
+        <div class="out-label">❌ Without CSS</div>
+        <div class="output">
+          <div style="font-family:Times New Roman;">
+            <h2 style="font-size:18px;">My Website</h2>
+            <p style="font-size:14px;">Welcome to my page.</p>
+            <a href="#" style="color:blue;display:block;">Home</a>
+            <a href="#" style="color:blue;display:block;">About</a>
+          </div>
+        </div>
+        <div class="out-label" style="margin-top:12px;">✅ With CSS</div>
+        <div class="output" style="background:linear-gradient(135deg,#1e3a5f,#2563eb);padding:0;border-radius:12px;overflow:hidden;">
+          <div style="padding:20px;">
+            <h2 style="font-family:Arial;color:white;font-size:22px;font-weight:900;margin:0 0 8px;">My Website</h2>
+            <p style="color:rgba(255,255,255,0.75);font-family:Arial;margin:0 0 16px;font-size:14px;">Welcome to my page.</p>
+            <div style="display:flex;gap:10px;">
+              <a href="#" style="background:rgba(255,255,255,0.2);color:white;padding:8px 18px;border-radius:20px;text-decoration:none;font-family:Arial;font-size:13px;font-weight:bold;">Home</a>
+              <a href="#" style="background:rgba(255,255,255,0.2);color:white;padding:8px 18px;border-radius:20px;text-decoration:none;font-family:Arial;font-size:13px;font-weight:bold;">About</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="back-btn" onclick="showPage('home',null)">← Back to Home</button>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div>
+      <p><strong>DevLearn</strong> — HTML &amp; CSS Multi-Page Educational Website</p>
+      <p style="margin-top:6px;">Student: <strong>Your Name</strong> &nbsp;|&nbsp; Class: <strong>Level 3 SWD A&amp;B</strong></p>
+    </div>
+  </footer>
+
+  <script>
+    function showPage(id, btn) {
+      // hide all pages
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      // show target
+      document.getElementById(id).classList.add('active');
+      // update nav buttons
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      if (btn) {
+        btn.classList.add('active');
+      } else {
+        // find matching nav button
+        document.querySelectorAll('nav button').forEach(b => {
+          if (b.getAttribute('onclick') && b.getAttribute('onclick').includes("'" + id + "'")) {
+            b.classList.add('active');
+          }
+        });
+      }
+      window.scrollTo(0, 0);
+    }
+  </script>
+
+</body>
+</html>
